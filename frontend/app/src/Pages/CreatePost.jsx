@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
+import {Navigate} from 'react-router-dom';
 
 const modules = {
     toolbar: [
@@ -24,6 +25,7 @@ const CreatePost = () => {
     const [summary,setSummary]=useState('');
     const [content,setContent]=useState('');
     const[files,setFiles]=useState('');
+    const[redirect,setRedirect]=useState(false);
 
    async function handleNewPost(e){
         const data=new FormData();
@@ -31,15 +33,25 @@ const CreatePost = () => {
         data.set("summary",summary);
         data.set("content",content);
         data.set("file",files[0]); 
-
+      
         e.preventDefault();
         const res=await fetch("http://localhost:8000/post",{
             method:"POST",
             body: data,
+            credentials:'include',
         });
-        res
+        
+        if(res.ok)
+        {
+          setRedirect(true);
+        }
     }
-    
+
+    if(redirect)
+    {
+      return <Navigate to={'/'} />
+    }
+
   return (
     <form onSubmit={handleNewPost}>
         <input type='text' placeholder='Title' value={title} onChange={e=>setTitle(e.target.value)}/>

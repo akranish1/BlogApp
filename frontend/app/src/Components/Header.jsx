@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Login from './Login';
 import Register from './Register';
 import {useEffect,useState} from 'react';
@@ -8,6 +8,7 @@ import { useContext } from 'react';
 import { UserContext } from './UserContext';
 
 const Header = () => {
+    const navigate = useNavigate();
     const {setUserInfo,userInfo}=useContext(UserContext);
     useEffect(()=>{
         fetch('http://localhost:8000/profile',{
@@ -19,24 +20,31 @@ const Header = () => {
         })
     },[])
 
-    function handleLogout()
-    {
-        fetch('http://localhost:8000/logout',{
-            credentials:'include',
-            method:'POST',
-        })
-        setUserInfo(null);
-        toast.success("Logged Out");
-    }
+    function handleLogout() {
+  fetch("http://localhost:8000/logout", {
+    credentials: "include",
+    method: "POST",
+  })
+    .then(() => {
+      setUserInfo(null);
+      toast.success("Logged out successfully");
+      navigate("/"); // 🔥 Redirects to home
+    })
+    .catch((err) => {
+      console.error("Logout failed", err);
+      toast.error("Logout failed");
+    });
+}
 
     const username=userInfo?.username;
   return (
     <div>
        <header>
-        <Link to="/">MyBlog</Link>
+        <Link className="logo" to="/">MyBlog</Link>
         <nav>
             {username && (
                 <>
+                <span>Hello, {username}</span>
                 <Link to="/create">Create new Post</Link>
                 <Link onClick={handleLogout}>Logout</Link>
                 </>

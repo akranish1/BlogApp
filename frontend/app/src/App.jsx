@@ -8,6 +8,9 @@ import Layout from "./Components/Layout"
 import IndexPage from "./Pages/IndexPage"
 import { UserContextProvider } from "./Components/UserContext";
 import CreatePost from "./Pages/CreatePost";
+import PostReadingPage from "./Pages/PostReadingPage";
+import EditPost from "./Pages/EditPost";
+import ProtectedRoute from "./Components/ProtectedRoute";
 
 function App() {
   return (
@@ -19,10 +22,11 @@ function App() {
           <Route index element={<IndexPage />} />
           <Route path={'/login'} element={<Login />} />
           <Route path={'/register'} element={<Register />} />
-          <Route path={'/create'} element={<CreatePost />}/>
+          <Route path={"/post/:id"} element ={<PostReadingPage />}/>
+          <Route path={"/create"} element={<ProtectedRoute><CreatePost /></ProtectedRoute>}/>
+          <Route path={"/edit/:id"} element={<ProtectedRoute><EditPost /></ProtectedRoute>}/>
         </Route>
-      </Routes>
-       
+      </Routes>  
     </UserContextProvider>
       
     </>
